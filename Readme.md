@@ -3,7 +3,7 @@ from Anson Miu's project STScript.
 
 # Building and running case-studies
 The artifact comes with three case-studies implemented using CAScript: 
-OnlineWallet, Adder, and Contract. For each, you can run a build script from `~`.
+OnlineWallet, Adder, and Contract. For each, you can run a build script from `~`. E.g.
 ```bash
 $ build_onlinewallet
 ```
