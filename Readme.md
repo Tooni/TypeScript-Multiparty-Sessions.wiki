@@ -79,7 +79,7 @@ as the dependencies will be the same.
 
 _Optional:_
 You may also change the `name` and `description` fields of the
-`package.json` file to refer to the Adder web-service.
+`package.json` file to refer to the SimplerAdder web-service instead.
 
 ```bash
 $ cd /home/dev/case-studies/SimplerAdder
