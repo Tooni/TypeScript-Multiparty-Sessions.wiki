@@ -122,13 +122,13 @@ server.
 The APIs will be generated under `/home/dev/case-studies/Adder/src`.
 
 ```bash
-$ cd /home/dev/case-studies/SimplerAdder
+$ cd ~
 $ python -m codegen \
-    ~/protocols/Adder.scr   \ # use this Scribble file
-    Adder                   \ # generate Adder protocol
-    Svr                     \ # for Svr role
-    node                    \ # targeting Node endpoint
-    -o src                  \ # output to `src` path
+    ~/protocols/Adder.scr                 \ # use this Scribble file
+    Adder                                 \ # generate Adder protocol
+    Svr                                   \ # for Svr role
+    node                                  \ # targeting Node endpoint
+    -o ~/case-studies/SimplerAdder/src    \ # output to `src` path
 ```
 
 Run the following commands to generate the APIs for the
@@ -136,17 +136,17 @@ client.
 The APIs will be generated under `/home/dev/case-studies/SimplerAdder/client/src`.
 
 ```bash
-# Note that this is the "client" subdirectory inside Adder.
-$ cd /home/dev/case-studies/SimplerAdder/client
+# Note that this will target the "client" subdirectory inside Adder.
+$ cd ~
                                          ^^^^^^
  
 $ python -m codegen \
-    ~/protocols/Adder.scr   \ # use this Scribble file
-    Adder                   \ # generate Adder protocol
-    Client                  \ # for Client role
-    browser                 \ # targeting browser endpoint
-    -s Svr                  \ # with `Svr` as server role
-    -o src                  \ # output to `src` path
+    ~/protocols/Adder.scr                         \ # use this Scribble file
+    Adder                                         \ # generate Adder protocol
+    Client                                        \ # for Client role
+    browser                                       \ # targeting browser endpoint
+    -s Svr                                        \ # with `Svr` as server role
+    -o ~/case-studies/SimplerAdder/client/src     \ # output to `src` path
 ```
 
 We have the TypeScript APIs required for a communication-safe
