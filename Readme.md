@@ -159,11 +159,6 @@ leveraging the generated APIs to guarantee communication-safety by construction.
 Create the file, `/home/dev/case-studies/SimplerAdder/src/index.ts`, and add the following file content.
 You may omit the comments, they are included here simply to guide you and provide context.
 
-> Here, we are simulating a 2-second delay at the server role when
-> computing the sum. This property allows us to assess how our client
-> endpoint responds to network delays and verify that channel reuse is
-> impossible even under these conditions.
-
 ```typescript
 // =============
 // Set up server
