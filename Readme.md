@@ -527,7 +527,7 @@ and explain later.
 > * rendering the custom implementation of the corresponding
 > EFSM state; and
 > * ensuring that the IO actions made available on
-> the DOM only corresponds to the permitted transitions in the
+> the DOM only correspond to the permitted transitions in the
 > current EFSM state.
 
 ```tsx
