@@ -272,7 +272,7 @@ which state identifier corresponds to which state.
 The send state corresponds to `S0.tsx`.
 
 ```
-$ cat /home/dev/case-studies/Adder/client/src/Adder/Client/S0.tsx
+$ cat /home/dev/case-studies/SimplerAdder/client/src/Adder/Client/S0.tsx
 
 /* ...snip... */
 
@@ -392,7 +392,7 @@ export default class SelectionScreen extends S0<ComponentState> {
 The receive state corresponds to `S1.tsx`.
 
 ```
-$ cat /home/dev/case-studies/Adder/client/src/Adder/Client/S1.tsx
+$ cat /home/dev/case-studies/SimplerAdder/client/src/Adder/Client/S1.tsx
 
 /* ...snip... */
 
@@ -466,7 +466,7 @@ export default class WaitingScreen extends S1 {
 The terminal state corresponds to `S2.tsx`.
 
 ```
-$ cat /home/dev/case-studies/Adder/client/src/Adder/Client/S2.tsx
+$ cat /home/dev/case-studies/SimplerAdder/client/src/Adder/Client/S2.tsx
 /* ...snip... */
 /**
  * __Terminal state__.
