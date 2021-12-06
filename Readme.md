@@ -138,7 +138,6 @@ The APIs will be generated under `/home/dev/case-studies/SimplerAdder/client/src
 ```bash
 # Note that this will target the "client" subdirectory inside Adder.
 $ cd ~
-                                         ^^^^^^
  
 $ python -m codegen \
     ~/protocols/Adder.scr                         \ # use this Scribble file
