@@ -1,6 +1,15 @@
 This README is based heavily on [this wiki page](https://github.com/ansonmiu0214/TypeScript-Multiparty-Sessions/wiki/Guide-to-Implementing-Your-Own-Protocols) 
 from Anson Miu's project STScript.
 
+# Running the artifact
+
+```bash
+$ gunzip cascript-artifact_dev_latest.tar.gz
+$ docker load < cascript-artifact_dev_latest.tar
+$ docker run -it -p 127.0.0.1:5000:5000 -p 127.0.0.1:8080:8080 -p 127.0.0.1:8888:8888 cascript-artifact_dev
+```
+Some of these commands may require `sudo`. They also assume `dockerd` is running.
+
 # Building and running case-studies
 The artifact comes with three case-studies implemented using CAScript: 
 OnlineWallet, Adder, and Contract. For each, you can run a build script from `~`. E.g.
