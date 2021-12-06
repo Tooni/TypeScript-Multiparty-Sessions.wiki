@@ -149,7 +149,9 @@ $ python -m codegen \
 ```
 
 We have the TypeScript APIs required for a communication-safe
-implementation of the SimplerAdder web-service.
+implementation of the SimplerAdder web-service. To either of the 
+above commands you could've added the `--pass` flag, to make use 
+of the Pass-For-All LTS rule.
 
 We proceed to write the application logic for both endpoints,
 leveraging the generated APIs to guarantee communication-safety by construction.
