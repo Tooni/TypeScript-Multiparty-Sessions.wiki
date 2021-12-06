@@ -641,4 +641,4 @@ the other case studies for how to propagate state using the
 as well as how to extract common UI elements in individual components
 to reuse across different EFSM states.
 
-Both of these ideas are implemented in the more complex Adder found in `/home/dev/case-studies/Adder`
+Both of these ideas are implemented in the more complex Adder found in `/home/dev/case-studies/Adder`.
