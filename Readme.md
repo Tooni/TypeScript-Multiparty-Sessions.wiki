@@ -11,8 +11,10 @@ $ docker run -it -p 127.0.0.1:5000:5000 -p 127.0.0.1:8080:8080 -p 127.0.0.1:8888
 Some of these commands may require `sudo`. They also assume `dockerd` is running.
 
 # Building and running case-studies
-The artifact comes with three case-studies implemented using CAScript: 
-OnlineWallet, Adder, and Contract. For each, you can run a build script from `~`. E.g.
+The artifact comes with three case-studies implemented using CAScript -- OnlineWallet, Adder, 
+and Contract -- each corresponding to a Scribble protocol from the `protocols` folder.
+
+For each, you can run a build script from `~`. E.g.
 ```bash
 $ build_onlinewallet
 ```
@@ -31,11 +33,41 @@ $ npm start
 ```
 Then, the single-page application would be accessible at [https://localhost:8080/](https://localhost:8080/).
 
+## Playing with the case studies
+### OnlineWallet
+This case-study involve three roles: the Customer, Vendor and Wallet. The web server
+(that you reach via localhost) represents the server, and two browsers using the 
+website represent the other roles. So, to use this case-study alone, you need two browser tabs. 
+
+Firstly, you must join the session as the Customer, by clicking the respective button.
+At this point you are presented with a login screen, where you submit an account number and PIN.
+The correct numbers to get through this stage are **100000** and **1000** respectively.
+If you fail the login too many times, the session will terminate (without having involved the Vendor)
+and you'll have to refresh the page to try again. 
+
+Once you have successfully logged in with the Customer, you can click the Vendor button on your
+second tab, to join the session as the Vendor. From this point onward, you can intuitively follow
+the buttons and text on the screen to try different paths through the protocol. 
+
+### Contract
+
+This protocol represents a Customer (`C`) bartering with a Pawnbroker (`P`). Please note the behaviour 
+of both parties here is very irrational. You need only one browser tab for this case study, and that 
+tab will take on the role of the Customer. You start by proposing a price for the item you are pawning.
+If you propose exactly £10, your proposal will be accepted and the session will end. If you proposed 
+a negative amount of money, the Pawnbroker will be offended and the session will end. Otherwise, the 
+Pawnbroker will provide a counter offer of £10. At this point, the session loops, but the Pawnbroker
+will now accept any amount of money greater than or equal to £9.
+
+### Adder
+
+This protocol represents a Client sending sums to a Server. Again, you need only one browser tab, which
+will be the Client. You send two numbers to the server, and the server sends back their sum.
+
 # Implementing your own protocols
 
-The rest of this document walks through how to generate TypeScript APIs 
-for a simple Adder web-service. The artifact already comes with an implementation of Adder. 
-This document's one is slightly simpler.
+The rest of this document walks through how to generate TypeScript APIs for a simple Adder web-service. 
+The artifact already comes with an implementation of Adder. This document's one is slightly simpler.
 
 In the Adder web-service, clients either:
 
@@ -54,6 +86,8 @@ __Note:__ This guide will require you to write new source code files
 using a terminal editor. The Docker image comes with `vim` and `nano`
 installed. If you wish to install additional software for editing, obtain
 sudo access with the password `dev`.
+
+__Note:__ Throughout, the path `~` should be equivalent to `/home/dev`.
 
 ## 1️⃣ Initialise web application
 
@@ -82,14 +116,14 @@ You may also change the `name` and `description` fields of the
 `package.json` file to refer to the SimplerAdder web-service instead.
 
 ```bash
-$ cd /home/dev/case-studies/SimplerAdder
+$ cd ~/case-studies/SimplerAdder
 $ cp ../OnlineWallet/package.json ../OnlineWallet/tsconfig.json ./
 ```
 
 Run the following commands to set up the Node project.
 
 ```bash
-$ cd /home/dev/case-studies/SimplerAdder
+$ cd ~/case-studies/SimplerAdder
 
 # Source code for server will go inside 'src'
 $ mkdir src
@@ -103,7 +137,7 @@ $ npm i
 Run the following commands to initialise the SimplerAdder client as a React application using TypeScript.
 
 ```bash
-$ cd /home/dev/case-studies/SimplerAdder
+$ cd ~/case-studies/SimplerAdder
 
 # Create React application with TypeScript project setup.
 # This will take a couple of minutes...
@@ -119,7 +153,7 @@ We have the minimal scaffolding of the Adder web-service.
 
 Run the following commands to generate the APIs for the
 server.
-The APIs will be generated under `/home/dev/case-studies/Adder/src`.
+The APIs will be generated under `~/case-studies/Adder/src`.
 
 ```bash
 $ cd ~
@@ -133,7 +167,7 @@ $ python -m codegen \
 
 Run the following commands to generate the APIs for the
 client.
-The APIs will be generated under `/home/dev/case-studies/SimplerAdder/client/src`.
+The APIs will be generated under `~/case-studies/SimplerAdder/client/src`.
 
 ```bash
 # Note that this will target the "client" subdirectory inside Adder.
@@ -158,7 +192,7 @@ leveraging the generated APIs to guarantee communication-safety by construction.
 
 ## 3️⃣ Implement the server
 
-Create the file, `/home/dev/case-studies/SimplerAdder/src/index.ts`, and add the following file content.
+Create the file, `~/case-studies/SimplerAdder/src/index.ts`, and add the following file content.
 You may omit the comments, they are included here simply to guide you and provide context.
 
 ```typescript
@@ -237,7 +271,7 @@ server.listen(PORT, () => {
 
 We proceed to implement the React application for the Client endpoint.
 We need to implement a React component for each state of the Client's EFSM.
-These states are located inside `/home/dev/case-studies/SimplerAdder/client/src/Adder/Client`,
+These states are located inside `~/case-studies/SimplerAdder/client/src/Adder/Client`,
 and are prefixed with `S__.tsx`, as shown below.
 
 > The `.tsx` file extension denotes that the TypeScript source file
@@ -249,7 +283,7 @@ There should be only three state components generated.
 By convention, we will group our component implementations in a subdirectory.
 
 ```bash
-$ mkdir /home/dev/case-studies/SimplerAdder/client/src/components
+$ mkdir ~/case-studies/SimplerAdder/client/src/components
 ```
 
 ### A. Implement EFSM state components
@@ -274,7 +308,7 @@ which state identifier corresponds to which state.
 The send state corresponds to `S0.tsx`.
 
 ```
-$ cat /home/dev/case-studies/SimplerAdder/client/src/Adder/Client/S0.tsx
+$ cat ~/case-studies/SimplerAdder/client/src/Adder/Client/S0.tsx
 
 /* ...snip... */
 
@@ -293,7 +327,7 @@ Create a React class component that inherits from this abstract base class.
 Here we name the component `SelectionScreen.tsx`.
 
 ```bash
-$ cd /home/dev/case-studies/SimplerAdder/client/src/components
+$ cd ~/case-studies/SimplerAdder/client/src/components
 $ touch SelectionScreen.tsx
 ```
 
@@ -394,7 +428,7 @@ export default class SelectionScreen extends S0<ComponentState> {
 The receive state corresponds to `S1.tsx`.
 
 ```
-$ cat /home/dev/case-studies/SimplerAdder/client/src/Adder/Client/S1.tsx
+$ cat ~/case-studies/SimplerAdder/client/src/Adder/Client/S1.tsx
 
 /* ...snip... */
 
@@ -424,7 +458,7 @@ Here we name the component `WaitingScreen.tsx`.
 > "WaitingScreen".
 
 ```bash
-$ cd /home/dev/case-studies/SimplerAdder/client/src/components
+$ cd ~/case-studies/SimplerAdder/client/src/components
 $ touch WaitingScreen.tsx
 ```
 
@@ -468,7 +502,7 @@ export default class WaitingScreen extends S1 {
 The terminal state corresponds to `S2.tsx`.
 
 ```
-$ cat /home/dev/case-studies/SimplerAdder/client/src/Adder/Client/S2.tsx
+$ cat ~/case-studies/SimplerAdder/client/src/Adder/Client/S2.tsx
 /* ...snip... */
 /**
  * __Terminal state__.
@@ -484,7 +518,7 @@ Create a React class component that inherits from this abstract base class.
 Here we name the component `EndScreen.tsx`.
 
 ```bash
-$ cd /home/dev/case-studies/SimplerAdder/client/src/components
+$ cd ~/case-studies/SimplerAdder/client/src/components
 $ touch EndScreen.tsx
 ```
 
@@ -515,7 +549,7 @@ export default class EndScreen extends S2 {
 React components define a hierarchy of UI views.
 By construction from the `create-react-app` scaffolding, the
 top of the hierarchy is defined in
-`/home/dev/case-studies/SimplerAdder/client/src/App.tsx`.
+`~/case-studies/SimplerAdder/client/src/App.tsx`.
 
 Modify this component so that the main application renders the
 session runtime of the Adder protocol for the Client role.
@@ -608,14 +642,14 @@ success, compiles both endpoints into JavaScript code that can be executed
 by the Node.js runtime and the browser respectively.
 
 ```bash
-$ cd /home/dev/case-studies/SimplerAdder
+$ cd ~/case-studies/SimplerAdder
 $ npm run build
 ```
 
 Run the following command to start the Adder web-service.
 
 ```bash
-$ cd /home/dev/case-studies/SimplerAdder
+$ cd ~/case-studies/SimplerAdder
 $ npm start
 ```
 
@@ -643,4 +677,4 @@ the other case studies for how to propagate state using the
 as well as how to extract common UI elements in individual components
 to reuse across different EFSM states.
 
-Both of these ideas are implemented in the more complex Adder found in `/home/dev/case-studies/Adder`.
+Both of these ideas are implemented in the more complex Adder found in `~/case-studies/Adder`.
