@@ -1,4 +1,4 @@
-This README is based heavily on [this wiki page](https://github.com/ansonmiu0214/TypeScript-Multiparty-Sessions/wiki/Guide-to-Implementing-Your-Own-Protocols) 
+This Readme is based heavily on [this wiki page](https://github.com/ansonmiu0214/TypeScript-Multiparty-Sessions/wiki/Guide-to-Implementing-Your-Own-Protocols) 
 from Anson Miu's project STScript.
 
 # Running the artifact
